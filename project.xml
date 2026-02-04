@@ -5,9 +5,11 @@
   <description>AI-powered hints and assistance for LeetCode problems</description>
   
   <metadata>
-    <author>Your Name</author>
+    <author>Rafid Siddique Bangladesh</author>
     <license>MIT</license>
-    <repository>https://github.com/yourusername/leetcode-whisper</repository>
+    <repository>https://github.com/RafidSiddiqueBangladesh/leetcode</repository>
+    <extension_id>efbihlmpdjhfnjakjhdmffffcljapdel</extension_id>
+    <chrome_store_url>https://chrome.google.com/webstore/detail/leetcode-whisper/efbihlmpdjhfnjakjhdmffffcljapdel</chrome_store_url>
   </metadata>
 
   <configuration>
