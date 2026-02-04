@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <name>LeetCode Whisper Chrome Extension</name>
+  <version>1.0.0</version>
+  <description>AI-powered hints and assistance for LeetCode problems</description>
+  
+  <metadata>
+    <author>Your Name</author>
+    <license>MIT</license>
+    <repository>https://github.com/yourusername/leetcode-whisper</repository>
+  </metadata>
+
+  <configuration>
+    <manifest_version>3</manifest_version>
+    <permissions>
+      <permission name="storage">Access local storage for settings</permission>
+      <permission name="activeTab">Access active tab information</permission>
+      <permission name="scripting">Execute scripts on pages</permission>
+    </permissions>
+    
+    <host_permissions>
+      <host>https://api.openai.com/*</host>
+      <host>https://generativelanguage.googleapis.com/*</host>
+      <host>https://api.anthropic.com/*</host>
+      <host>https://leetcode.com/*</host>
+    </host_permissions>
+
+    <apis>
+      <api name="OpenAI" url="https://api.openai.com/v1/chat/completions" models="gpt-3.5-turbo,gpt-4o"/>
+      <api name="Google Gemini" url="https://generativelanguage.googleapis.com/v1beta/models" models="gemini-2.5-flash,gemini-2.0-flash"/>
+    </apis>
+  </configuration>
+
+  <features>
+    <feature name="code-extraction">Extract user code from LeetCode editor</feature>
+    <feature name="ai-hints">Generate AI hints based on problem statement</feature>
+    <feature name="chat-interface">Interactive chat for code discussion</feature>
+    <feature name="model-selection">Switch between different AI models</feature>
+    <feature name="history-storage">Store chat history using IndexedDB</feature>
+  </features>
+
+  <build>
+    <tool>Vite</tool>
+    <framework>React with TypeScript</framework>
+    <styles>Tailwind CSS</styles>
+    <command_build>npm run build</command_build>
+    <command_dev>npm run dev</command_dev>
+  </build>
+
+  <icons>
+    <icon size="16">icons/icon16.png</icon>
+    <icon size="32">icons/icon32.png</icon>
+    <icon size="48">icons/icon48.png</icon>
+    <icon size="128">icons/icon128.png</icon>
+  </icons>
+</project>

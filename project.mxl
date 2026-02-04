@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module name="LeetCode Whisper" version="1.0.0">
+  <!-- Core Modules -->
+  <module-group id="core" name="Core Extension">
+    <module id="background" name="Background Service Worker" path="src/background.js">
+      <description>Handles API requests and message routing</description>
+      <dependencies>
+        <dependency>chrome.runtime</dependency>
+        <dependency>fetch API</dependency>
+      </dependencies>
+      <functions>
+        <function name="handleApiRequest">Process AI API requests</function>
+        <function name="generateResponse">Generate AI responses</function>
+      </functions>
+    </module>
+
+    <module id="content" name="Content Script" path="src/content.tsx">
+      <description>Main UI and user interaction</description>
+      <dependencies>
+        <dependency>React</dependency>
+        <dependency>background.js</dependency>
+        <dependency>hooks/*</dependency>
+        <dependency>services/*</dependency>
+      </dependencies>
+      <components>
+        <component>ChatBox</component>
+        <component>MessageList</component>
+        <component>InputArea</component>
+      </components>
+    </module>
+  </module-group>
+
+  <!-- Feature Modules -->
+  <module-group id="features" name="Feature Modules">
+    <module id="chat-history" name="Chat History" path="src/hooks/useIndexDB.tsx">
+      <description>Manages chat history storage and retrieval</description>
+      <features>
+        <feature>Store chat messages</feature>
+        <feature>Retrieve history by problem</feature>
+        <feature>Clear chat history</feature>
+      </features>
+    </module>
+
+    <module id="modal-service" name="Modal Service" path="src/services/ModalService.ts">
+      <description>Manages AI model selection and routing</description>
+      <models>
+        <model name="OpenAI 3.5 Turbo"/>
+        <model name="OpenAI 4o"/>
+        <model name="Gemini 2.5 Flash"/>
+      </models>
+    </module>
+
+    <module id="code-extraction" name="Code Extraction" path="src/content/util.ts">
+      <description>Extracts code from LeetCode editor</description>
+      <functions>
+        <function name="extractCode">Extract user code</function>
+      </functions>
+    </module>
+  </module-group>
+
+  <!-- UI Components -->
+  <module-group id="ui" name="UI Components" path="src/components">
+    <module id="ui-core" name="Core UI">
+      <component name="Show.tsx">Main display component</component>
+    </module>
+    
+    <module id="ui-widgets" name="UI Widgets" path="src/components/ui">
+      <component name="button.tsx">Reusable button component</component>
+      <component name="card.tsx">Card layout component</component>
+      <component name="input.tsx">Input field component</component>
+      <component name="select.tsx">Select dropdown component</component>
+      <component name="accordion.tsx">Accordion component</component>
+      <component name="dropdown-menu.tsx">Dropdown menu component</component>
+      <component name="scroll-area.tsx">Scrollable area component</component>
+      <component name="spinner.tsx">Loading spinner component</component>
+      <component name="label.tsx">Label component</component>
+    </module>
+  </module-group>
+
+  <!-- Configuration -->
+  <module-group id="config" name="Configuration">
+    <module id="prompts" name="System Prompts" path="src/constants/prompt.ts">
+      <description>System prompts for AI models</description>
+    </module>
+
+    <module id="valid-models" name="Valid Models" path="src/constants/valid_modals.ts">
+      <description>Configuration for supported models</description>
+    </module>
+  </module-group>
+
+  <!-- Utilities -->
+  <module-group id="utils" name="Utilities">
+    <module id="helpers" name="Helper Functions" path="src/lib/utils.ts">
+      <description>General utility functions</description>
+    </module>
+
+    <module id="messenger" name="Extension Messenger" path="src/lib/extensionMessenger.ts">
+      <description>Communication with background worker</description>
+    </module>
+
+    <module id="indexdb" name="IndexedDB" path="src/lib/indexedDB.ts">
+      <description>Database operations</description>
+    </module>
+  </module-group>
+
+  <!-- Interfaces/Types -->
+  <module-group id="types" name="Type Definitions">
+    <module id="chat-history-types" name="Chat History Types" path="src/interface/chatHistory.ts"/>
+    <module id="modal-types" name="Modal Types" path="src/interface/ModalInterface.ts"/>
+    <module id="output-schema" name="Output Schema" path="src/schema/modeOutput.ts"/>
+  </module-group>
+
+  <!-- Build Configuration -->
+  <build-config>
+    <entry-points>
+      <entry name="popup" path="src/main.tsx" output="index.html"/>
+      <entry name="content" path="src/content.tsx" output="dist/content.js"/>
+      <entry name="background" path="src/background.js" output="dist/background.js"/>
+    </entry-points>
+  </build-config>
+
+  <!-- Dependencies -->
+  <dependencies>
+    <runtime>
+      <dependency name="react" version="^18"/>
+      <dependency name="react-dom" version="^18"/>
+      <dependency name="ai" version="latest"/>
+      <dependency name="@ai-sdk/google" version="latest"/>
+      <dependency name="@ai-sdk/openai" version="latest"/>
+      <dependency name="zod" version="latest"/>
+    </runtime>
+    <dev>
+      <dependency name="vite" version="latest"/>
+      <dependency name="typescript" version="^5"/>
+      <dependency name="tailwindcss" version="latest"/>
+      <dependency name="@crxjs/vite-plugin" version="latest"/>
+    </dev>
+  </dependencies>
+</module>
